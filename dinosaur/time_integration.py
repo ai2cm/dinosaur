@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import dataclasses
 import math
-from typing import Any, Callable, Optional, Sequence, TypeVar, Union
+from typing import Any, Callable, Optional, Sequence, TYPE_CHECKING, TypeVar, Union
 
 from dinosaur import filtering
 from dinosaur import leapfrog_utils
@@ -28,6 +28,10 @@ import jax
 import jax.numpy as jnp
 import numpy as np
 import tree_math
+
+if TYPE_CHECKING:
+  # `typing.Self` requires Python 3.11+.
+  from typing_extensions import Self
 
 
 tree_map = jax.tree_util.tree_map
@@ -64,7 +68,7 @@ class ExplicitODE:
   def from_functions(
       cls,
       explicit_terms: PyTreeTermsFn,
-  ) -> ExplicitODE:
+  ) -> Self:
     """Constructs a `ExplicitODE` instance with given methods."""
     explicit_ode = cls()
     explicit_ode.explicit_terms = explicit_terms  # pyrefly: ignore[bad-assignment]
@@ -105,7 +109,7 @@ class ImplicitExplicitODE:
       explicit_terms: PyTreeTermsFn,
       implicit_terms: PyTreeTermsFn,
       implicit_inverse: PyTreeInverseFn,
-  ) -> ImplicitExplicitODE:
+  ) -> Self:
     """Constructs a `ImplicitExplicitODE` instance with given methods."""
     explicit_implicit_ode = cls()
     explicit_implicit_ode.explicit_terms = explicit_terms  # pyrefly: ignore[bad-assignment]
@@ -175,7 +179,7 @@ class SemiLagrangianImplicitExplicitODE:
       nodal_velocities: Callable[[PyTreeState], typing.Pytree],
       departure_points: Callable[..., Any],
       semi_lagrangian_transport: Callable[[PyTreeState, Any], PyTreeState],
-  ) -> SemiLagrangianImplicitExplicitODE:
+  ) -> Self:
     """Constructs a `SemiLagrangianImplicitExplicitODE` with given methods."""
     ode = cls()
     ode.nonadvective_terms = nonadvective_terms
